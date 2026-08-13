@@ -81,7 +81,7 @@ class KeyService:
             if key is None:
                 return None
 
-            # Assign/block the key
+            
             key.is_blocked = True
             key.blocked_at = now
             key.unblock_at = now + BLOCK_TTL_SECONDS
@@ -174,15 +174,6 @@ class KeyService:
         self._available.remove(key_id)
 
     def _process_due_events_locked(self, now: float):
-        """
-        Process expired keys and automatic unblocks.
-
-        IMPORTANT:
-        We do not iterate through every key.
-
-        We only look at the smallest timestamp in each heap.
-        """
-
         
         
         # Delete expired keys
@@ -243,12 +234,6 @@ class KeyService:
             self._available.add(key_id)
 
     async def cleanup_loop(self):
-        """
-        Background worker.
-
-        Automatically processes expiration/unblocking
-        even if no HTTP requests are currently arriving.
-        """
 
         while True:
             await asyncio.sleep(CLEANUP_INTERVAL_SECONDS)

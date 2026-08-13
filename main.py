@@ -35,9 +35,8 @@ app = FastAPI(
 )
 
 
-# -----------------------------------------
+
 # 1. Create key
-# -----------------------------------------
 
 @app.post("/keys", status_code=201)
 async def create_key():
@@ -48,9 +47,7 @@ async def create_key():
     }
 
 
-# -----------------------------------------
 # 2. Get random available key
-# -----------------------------------------
 
 @app.get("/keys")
 async def get_available_key():
@@ -67,9 +64,7 @@ async def get_available_key():
     }
 
 
-# -----------------------------------------
 # 3. Get information about one key
-# -----------------------------------------
 
 @app.get("/keys/{key_id}")
 async def get_key_info(key_id: str):
@@ -84,9 +79,7 @@ async def get_key_info(key_id: str):
     return key
 
 
-# -----------------------------------------
 # 4. Delete key permanently
-# -----------------------------------------
 
 @app.delete("/keys/{key_id}")
 async def delete_key(key_id: str):
@@ -101,9 +94,7 @@ async def delete_key(key_id: str):
     return {}
 
 
-# -----------------------------------------
 # 5. Manually unblock key
-# -----------------------------------------
 
 @app.put("/keys/{key_id}")
 async def unblock_key(key_id: str):
@@ -118,9 +109,7 @@ async def unblock_key(key_id: str):
     return {}
 
 
-# -----------------------------------------
 # 6. Keep key alive
-# -----------------------------------------
 
 @app.put("/keepalive/{key_id}")
 async def keep_alive(key_id: str):
