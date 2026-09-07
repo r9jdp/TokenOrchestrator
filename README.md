@@ -1,10 +1,12 @@
 # Token Orchestrator
 
-An elegant, high-performance API key orchestration service built with FastAPI.
+A lightweight, in-memory API key orchestration service built with Python and FastAPI.
 
-Token Orchestrator is a compact backend system for issuing, leasing, blocking, reviving, and retiring API keys with strict lifecycle rules. It is intentionally lean: every moving part exists for a reason, and the core design delivers random key assignment, automatic unblocking, keepalive-based expiry extension, and cleanup scheduling without database overhead.
+## About
 
-This project is a small system with serious systems-thinking inside it.
+Token Orchestrator generates UUID keys and manages their lifecycle through a REST API. Clients can request a random available key, inspect its state, release it for reuse, extend its lifetime, or delete it. Allocated keys are blocked for 60 seconds and become available again automatically; keys expire after 5 minutes unless refreshed with a keepalive request.
+
+The project demonstrates resource leasing, timed expiry, and coordination between concurrent requests using a randomized set, min-heaps, and an async lock. All state lives in one server process, with no database or external scheduler, making it useful for learning and prototyping token-pool management.
 
 ## Why This Is Interesting
 
@@ -81,7 +83,7 @@ That gives the implementation a clean, robust timer strategy:
 
 All key lifecycle mutations are guarded by a single `asyncio.Lock`. This keeps the in-memory data structures consistent across concurrent FastAPI requests and the background cleanup loop.
 
-Every public service method follows the same discipline:
+Existing-key operations and allocation follow the same discipline:
 
 1. acquire the lock
 2. process due scheduled events
@@ -219,6 +221,8 @@ Start the API:
 uvicorn main:app --reload
 ```
 
+Run a single worker so all requests share the same in-memory key pool. Restarting the server, including a development reload, clears all keys.
+
 The service will be available at:
 
 ```text
@@ -269,7 +273,7 @@ That makes the project easy to reason about while still demonstrating the archit
 
 ## Current Scope
 
-This implementation is intentionally in-memory. That makes it excellent for demonstrating orchestration logic, API behavior, scheduling mechanics, and concurrency-safe state transitions.
+This implementation is intentionally in-memory. Keys and scheduled events are lost when the process stops, and separate workers or server instances have independent key registries. The async lock coordinates access only within a single process.
 
 For a production distributed deployment, the same concepts could be backed by Redis, Postgres, or another shared storage layer so multiple server instances can coordinate against the same key registry.
 
