@@ -209,6 +209,13 @@ Extends the key's expiry window to 5 minutes from the time of the request.
 
 ## Running Locally
 
+Clone the repository and enter its directory:
+
+~~~bash
+git clone https://github.com/r9jdp/TokenOrchestrator.git
+cd TokenOrchestrator
+~~~
+
 Install the runtime dependencies:
 
 ```bash
