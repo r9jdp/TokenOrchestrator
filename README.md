@@ -209,11 +209,27 @@ Extends the key's expiry window to 5 minutes from the time of the request.
 
 ## Running Locally
 
+Prerequisites: Git and Python 3 with pip.
+
 Clone the repository and enter its directory:
 
 ~~~bash
 git clone https://github.com/r9jdp/TokenOrchestrator.git
 cd TokenOrchestrator
+~~~
+
+Optionally, create and activate a virtual environment on macOS or Linux:
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+~~~
+
+On Windows Command Prompt:
+
+~~~bat
+py -m venv .venv
+.venv\Scripts\activate.bat
 ~~~
 
 Install the runtime dependencies:
